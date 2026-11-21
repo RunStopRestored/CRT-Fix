@@ -1,0 +1,74 @@
+# CRTFix
+
+Pictures made on a PC have square pixels. Many retro computers don't: an NTSC Commodore 64's pixels are only
+about **3/4 as wide as they are tall**. A PC picture scaled straight to the C64's screen therefore comes out
+squeezed sideways on a real CRT: circles become tall ovals, people look thin.
+
+CRTFix fixes the picture *before* you convert it (in Mosaicus, the fpic Palette Studio or any other
+converter): it stretches the picture sideways by exactly as much as the computer's pixels will squeeze it, so
+on the screen it has its true shape again.
+
+Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). The command-line program
+`crtfix-cli` does the same (see the end).
+
+## The workflow
+
+1. **Open picture…** (or drop a picture on the window): your source picture, at full size, as it came from
+   the PC, Midjourney, Gemini, a camera, …
+2. Choose the computer (**Pixels**) and its screen size. The default is the C64 Ultimate's full screen in fpic
+   and Mosaicus: **Commodore 64, NTSC**, **384 × 240**.
+3. Choose how to reach the screen's shape (below), and look at the three previews.
+4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the Studio as usual.
+
+## The three previews
+
+- **Today:** the picture fitted to the screen the usual way, as the screen will show it (too narrow).
+- **CRTFix:** the fixed picture, as the screen will show it.
+- **The part of the picture used**, in its true shape. The CRTFix line should look just like it.
+
+## Reaching the screen's shape
+
+An NTSC C64 shows its 384 × 240 screen as a **6:5** picture (384 × 0.75 = 288 wide for 240 tall). Your picture
+is probably wider than that (16:9, 3:2, 1.6:1), so CRTFix has to either **crop** the sides or add **bands**
+above and below (taller picture, same width):
+
+| Setting | What it does |
+| --- | --- |
+| **bands … crop** | All the way right: crop the sides (you lose some of the picture's width). All the way left: keep the whole width and add bands (the picture gets smaller on the screen). In between: some of each |
+| **Across** | Where the picture sits across: when cropping, which part of the width you keep |
+| **Down** | Where the picture sits down: all the way down puts all of the band *above* the picture (good for a night sky), all the way up puts it below |
+| **Bands** | The edge's colour (blends the band into a sky or a floor), black, or a colour you pick |
+
+A picture with an empty sky is easy: bands, all of them above, in the edge's colour, and the sky simply gets
+taller. A picture whose sides don't matter: crop.
+
+**Save at the picture's resolution** (the default) keeps your picture's detail; the converter scales it down
+to 384 × 240 itself. **Save at the screen's size** writes exactly 384 × 240 (for converters that need it).
+
+## Other computers
+
+**Pixels** has presets (Commodore 64 NTSC 0.75, PAL 0.936); **Other pixel shape** takes any pixel aspect
+ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64.
+
+## The command line
+
+    crtfix-cli picture.jpg                              (NTSC C64, 384 x 240, crop the sides)
+    crtfix-cli picture.jpg --crop 0 --y 1 --pad auto    (whole width, bands above, in the sky's colour)
+    crtfix-cli picture.jpg --preview compare.png        (also the three previews side by side)
+    crtfix-cli --list-presets
+
+| Option | |
+| --- | --- |
+| `-o FILE` | output PNG (default `<picture> (CRTFix).png` next to it) |
+| `--preset NAME` / `--par N` | the pixel shape (`c64-ntsc`, `c64-pal`, `square`), or a number |
+| `--size WxH` | the screen's size (default `384x240`) |
+| `--crop N` | 1 crop … 0 bands |
+| `--x N`, `--y N` | where the picture sits: 0 left / top … 1 right / bottom |
+| `--pad RRGGBB` / `--pad auto` | band colour |
+| `--exact` | write exactly the screen's size |
+| `--preview FILE` | the three previews in one picture |
+
+## macOS
+
+CRTFix isn't signed by Apple, so the first start needs right-click > **Open** (or System Settings > Privacy &
+Security > Open Anyway).

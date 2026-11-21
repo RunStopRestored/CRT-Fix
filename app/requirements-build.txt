@@ -1,0 +1,4 @@
+# Exact versions for the packaged builds (the same as fpic Palette Studio's and VidSCII's)
+pyinstaller==6.22.3
+PySide6-Essentials==6.11.2
+pillow==12.3.0

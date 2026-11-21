@@ -1,0 +1,27 @@
+# How CRTFix came about
+
+**2026-11-21, in the C64 Christmas Album remake** (`~/Documents/Claude/C64 Christmas Demo`, a show for the
+C64 Ultimate whose pictures are 384 × 240 "fpic" full screens, made from Midjourney and Gemini (Nano Banana)
+pictures through Mosaicus and the fpic Palette Studio).
+
+1. **The overscan grid.** The show's level meters sat on the picture's last 4 rows, which HDMI shows and a CRT
+   doesn't. To find what a CRT hides, a calibration picture was made (the Christmas project's
+   `tools/crtgrid.py`): numbered rings 8 pixels apart from the visible picture's edges, shown on the C64U, and
+   photographed on the owner's **Commodore 1702**. It hides ~8 rows top and bottom (more in the curved
+   corners) and only 2-4 pixels at the sides; the meters got a CRT position.
+2. **The squeeze.** Looking at the pictures on the 1702, the owner asked whether pictures made on a PC (square
+   pixels) look thinner on the C64's CRT. The grid photo answered it: its black centre, 224 pixels × 80 rows,
+   came out with pixels ~0.77 as wide as tall, the textbook 0.75 for an NTSC C64 (`docs/PIXEL_ASPECT.md`).
+   Every picture in the show was ~25% too narrow on a CRT.
+3. **The tool.** Since the sources came from Midjourney and Gemini, they couldn't simply be regenerated at
+   another shape. `tools/ntscfix.py` in the Christmas project took the existing pictures: a 6:5 area (crop the
+   sides, or bands top and bottom, or some of each; `--pad auto` blends a band into the sky), stretched 4/3
+   wide to 1.6:1 at full resolution for Mosaicus and the Studio, with a three-panel preview (today's, fixed,
+   true shape). First test: number 6 (Frosty), whole width with the band above in the night sky's colour: the
+   trees came out round.
+4. **Its own project** (same day). The owner wanted it for other projects too: renamed **CRTFix**, moved here,
+   with a window (PySide6) and the command line, and Windows / macOS / Linux packages built on GitHub the way
+   the fpic Palette Studio's are (`BUILDING.md`). Repository: `RunStopRestored/CRT-Fix` (private).
+
+Version 0.1.0: the engine as in the Christmas project, the presets C64 NTSC / PAL / square, the window, the
+command line, the build.
