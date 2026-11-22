@@ -102,9 +102,9 @@ class Window(QMainWindow):
         self.y = slider(0, 100, 50)
         f.addRow("Across (left … right)", self.x)
         f.addRow("Down (top … bottom)", self.y)
-        self.pad_auto = QRadioButton("Bands: the edge's colour")
+        self.pad_auto = QRadioButton("Bands: the edge's color")
         self.pad_black = QRadioButton("Bands: black")
-        self.pad_pick = QRadioButton("Bands: a colour…")
+        self.pad_pick = QRadioButton("Bands: a color…")
         self.pad_auto.setChecked(True)
         for r in (self.pad_auto, self.pad_black, self.pad_pick):
             f.addRow(r)
@@ -167,7 +167,7 @@ class Window(QMainWindow):
         self.changed()
 
     def pick_colour(self):
-        c = QColorDialog.getColor(QColor(*self.pad_custom), self, "Band colour")
+        c = QColorDialog.getColor(QColor(*self.pad_custom), self, "Band color")
         if c.isValid():
             self.pad_custom = (c.red(), c.green(), c.blue())
         self.changed()

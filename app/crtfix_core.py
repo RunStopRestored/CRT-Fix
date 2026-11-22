@@ -111,5 +111,5 @@ def parse_size(text):
 def parse_colour(text):
     t = text.strip().lstrip("#")
     if len(t) != 6:
-        raise ValueError(f"colour {text!r}: RRGGBB")
+        raise ValueError(f"color {text!r}: RRGGBB")
     return tuple(int(t[i:i + 2], 16) for i in (0, 2, 4))

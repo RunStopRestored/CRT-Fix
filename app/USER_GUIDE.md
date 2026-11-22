@@ -37,9 +37,9 @@ above and below (taller picture, same width):
 | **bands … crop** | All the way right: crop the sides (you lose some of the picture's width). All the way left: keep the whole width and add bands (the picture gets smaller on the screen). In between: some of each |
 | **Across** | Where the picture sits across: when cropping, which part of the width you keep |
 | **Down** | Where the picture sits down: all the way down puts all of the band *above* the picture (good for a night sky), all the way up puts it below |
-| **Bands** | The edge's colour (blends the band into a sky or a floor), black, or a colour you pick |
+| **Bands** | The edge's color (blends the band into a sky or a floor), black, or a color you pick |
 
-A picture with an empty sky is easy: bands, all of them above, in the edge's colour, and the sky simply gets
+A picture with an empty sky is easy: bands, all of them above, in the edge's color, and the sky simply gets
 taller. A picture whose sides don't matter: crop.
 
 **Save at the picture's resolution** (the default) keeps your picture's detail; the converter scales it down
@@ -53,7 +53,7 @@ ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% to
 ## The command line
 
     crtfix-cli picture.jpg                              (NTSC C64, 384 x 240, crop the sides)
-    crtfix-cli picture.jpg --crop 0 --y 1 --pad auto    (whole width, bands above, in the sky's colour)
+    crtfix-cli picture.jpg --crop 0 --y 1 --pad auto    (whole width, bands above, in the sky's color)
     crtfix-cli picture.jpg --preview compare.png        (also the three previews side by side)
     crtfix-cli --list-presets
 
@@ -64,7 +64,7 @@ ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% to
 | `--size WxH` | the screen's size (default `384x240`) |
 | `--crop N` | 1 crop … 0 bands |
 | `--x N`, `--y N` | where the picture sits: 0 left / top … 1 right / bottom |
-| `--pad RRGGBB` / `--pad auto` | band colour |
+| `--pad RRGGBB` / `--pad auto` | band color |
 | `--exact` | write exactly the screen's size |
 | `--preview FILE` | the three previews in one picture |
 
