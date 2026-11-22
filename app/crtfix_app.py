@@ -119,6 +119,10 @@ class Window(QMainWindow):
         self.save_b.clicked.connect(self.save)
         self.save_b.setEnabled(False)
         side.addWidget(self.save_b)
+        b = QPushButton("Reset options")
+        b.setToolTip("Back to the startup settings: C64 NTSC, 384 × 240, all by cropping, centered")
+        b.clicked.connect(self.reset)
+        side.addWidget(b)
         side.addStretch(1)
 
         self.views = []
@@ -156,9 +160,22 @@ class Window(QMainWindow):
         self.pad_auto.toggled.connect(self.changed)
         self.pad_black.toggled.connect(self.changed)
         self.pad_pick.clicked.connect(self.pick_colour)
-        self.preset_changed()
+        self.reset()
 
     # settings -------------------------------------------------------------------------------------------
+    def reset(self):
+        """every option back to its startup value (the picture stays open)"""
+        self.preset.setCurrentIndex(self.preset.findData(core.DEFAULT_PRESET))
+        self.w.setValue(core.DEFAULT_SIZE[0])
+        self.h.setValue(core.DEFAULT_SIZE[1])
+        self.crop.setValue(100)
+        self.x.setValue(50)
+        self.y.setValue(50)
+        self.pad_custom = (0, 0, 0)
+        self.pad_auto.setChecked(True)
+        self.full.setChecked(True)
+        self.preset_changed()          # (sets the pixel shape even when the preset didn't change)
+
     def preset_changed(self):
         k = self.preset.currentData()
         if k in core.PRESETS:
@@ -276,6 +293,15 @@ def self_test():
             size = o.size
         if size != (384, 240):
             print(f"self-test: the exact save is {size}")
+            return 1
+        win.preset.setCurrentIndex(win.preset.findData("custom"))
+        win.par.setValue(1.5)
+        win.w.setValue(320)
+        win.reset()
+        state = (win.preset.currentData(), win.par.value(), win.w.value(), win.h.value(), win.crop.value(),
+                 win.full.isChecked(), win.pad_auto.isChecked(), win.par.isEnabled())
+        if state != (core.DEFAULT_PRESET, 0.75, 384, 240, 100, True, True, False):
+            print(f"self-test: reset left {state}")
             return 1
     win.close()
     app.quit()

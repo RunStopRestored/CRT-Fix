@@ -25,3 +25,6 @@ pictures through Mosaicus and the fpic Palette Studio).
 
 Version 0.1.0: the engine as in the Christmas project, the presets C64 NTSC / PAL / square, the window, the
 command line, the build.
+
+Version 0.2.0 (2026-11-21): a **Reset options** button in the window puts every setting back to its startup value
+(C64 NTSC, 384 × 240, all by cropping, centered, edge-color bands, saved at the picture's resolution).
