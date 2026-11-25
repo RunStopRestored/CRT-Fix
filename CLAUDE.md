@@ -49,8 +49,17 @@ Start with `README.md`; history in `docs/HISTORY.md`, next steps in `docs/PLAN.m
 - On Windows, `Image.open()` keeps the file open until closed: tests that write into a `TemporaryDirectory`
   must open with `with Image.open(...) as im:` or the folder can't be removed (`PermissionError`).
 - Python scripts that write text files: `encoding="utf-8"` (the Windows default is cp1252).
-- PAR math and the 1702 measurement: `docs/PIXEL_ASPECT.md`. The overscan grid tool lives in the C64 Christmas
-  project (`~/Documents/Claude/C64 Christmas Demo/tools/crtgrid.py`).
+- PAR math and the 1702 measurement: `docs/PIXEL_ASPECT.md` (the C64U part is now Quirks **Q-041**). The
+  overscan grid tool lives in the C64 Christmas project (`~/Documents/Claude/C64 Christmas Demo/tools/crtgrid.py`;
+  a copy in Quirks `tools/crt-fix/`).
+
+## Shared C64U quirks (Quirks notebook)
+
+`~/Documents/Claude/Quirks` (git, private GitHub `RunStopRestored/quirks`) is the shared notebook of Commodore 64
+Ultimate hardware and firmware quirks for all the owner's projects. When the C64U (or a picture on its screen)
+misbehaves, read its `INDEX.md` and grep `entries/` first; add new findings there (its `README.md` has the
+protocol), not only here. From this project: **Q-041** (NTSC pixels 0.75 wide on a CRT, a 384 × 240 screen shows
+6:5; a 1702 hides ~8 rows top and bottom, 2-4 px at the sides), tool `tools/crt-fix/crtgrid.py`.
 
 ## Sibling projects (in `~/Documents/Claude/`)
 
