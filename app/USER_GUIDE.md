@@ -59,6 +59,9 @@ resolution** shows the size it will write, for example (1440 × 900), and it cha
 ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64.
 **Other computer** and **Square pixels** keep the screen size you have set.
 
+**A PAL C64:** choose **Commodore 64, PAL** (pixel shape 0.936, screen 384 × 272). In the fpic Palette Studio pick
+the canvas *Full screen PAL (384 × 272)* for the saved picture; in Mosaicus, *Full screen PAL*.
+
 ## The command line
 
     crtfix-cli picture.jpg                              (NTSC C64, 384 x 240, crop the sides)

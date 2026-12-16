@@ -9,13 +9,22 @@
 - Window with live previews, drag and drop, remembered folder; command line; packages for Windows, macOS (Apple
   Silicon), Linux from GitHub Actions (the fpic Palette Studio's process).
 
-## First: check it in use
+## Later versions
 
-- [ ] Run the GitHub build once (Actions > Build CRTFix) and try each package (the Mac and Linux windows have
-      only been tested through the off-screen self-test).
-- [ ] The C64 Christmas Album remake: redo its pictures through CRTFix (one number first: Frosty), re-export in
-      Mosaicus and the Palette Studio, look at it on the 1702. That project then re-measures the geometry its
-      effects use and widens its square-pixel sprites by 4/3 (its own work, not CRTFix's).
+- 0.2.0: Reset options button.
+- 0.3.x (2026-12-16): MIT licence and `THIRD-PARTY.md`; donationware tip link (as in VidSCII); clearer window text
+  (Where it will be shown, Computer, Picture position, Before / After previews); presets set the screen size
+  (C64 NTSC 384 × 240, C64 PAL 384 × 272); the band color picker works; the save options are one choice.
+- 0.4.0: plain text copies of the guide and notices in every package.
+
+## Next
+
+- [x] Run the GitHub build and try the packages (Windows tried; the Mac and Linux windows are covered by the
+      off-screen self-test only).
+- [x] The C64 Christmas Album remake's pictures redone through CRTFix (the owner, 2026-12-16).
+- [ ] The final public release: the owner says so, then delete every older GitHub release (keep the final one), and
+      the owner makes the repository public.
+- [ ] Try the Mac and Linux packages on real machines.
 
 ## Ideas (not decided: ask the owner)
 

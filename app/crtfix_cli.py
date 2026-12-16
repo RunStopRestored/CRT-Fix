@@ -33,11 +33,11 @@ def main(argv=None):
     ap.add_argument("--size", help="the target's size in pixels (default: the preset's: 384x240 NTSC, 384x272 PAL)")
     ap.add_argument("--crop", type=float, default=1.0,
                     help="1 = crop the source to the screen's shape, 0 = add bands, between: some of each")
-    ap.add_argument("--x", type=float, default=0.5, help="where the source sits across: 0 left .. 1 right (default centered)")
-    ap.add_argument("--y", type=float, default=0.5, help="where the source sits down: 0 top .. 1 bottom (1: bands above)")
+    ap.add_argument("--x", type=float, default=0.5, help="the picture's position, left to right: 0 left .. 1 right (default centered)")
+    ap.add_argument("--y", type=float, default=0.5, help="the picture's position, top to bottom: 0 top .. 1 bottom (1: bands above)")
     ap.add_argument("--pad", default="000000", help="band color RRGGBB, or auto (the edge it joins)")
     ap.add_argument("--exact", action="store_true", help="write the target's size itself (e.g. 384 x 240)")
-    ap.add_argument("--preview", help="also write a comparison: today's | fixed | true shape")
+    ap.add_argument("--preview", help="also write a comparison: before | after | true shape")
     ap.add_argument("--list-presets", action="store_true")
     ap.add_argument("--version", action="version", version=f"CRTFix {VERSION}")
     a = ap.parse_args(argv)
@@ -63,7 +63,7 @@ def main(argv=None):
     if a.preview:
         sheet, _ = core.comparison(src, out, area, size, par)
         sheet.save(a.preview)
-        print(f"{a.preview}: today's on the screen | CRTFix's on the screen | the area in true shape")
+        print(f"{a.preview}: before on a CRT | after on a CRT | the area in true shape")
     return 0
 
 
