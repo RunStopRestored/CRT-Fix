@@ -34,3 +34,7 @@ donationware (a tip link in the window, `crtfix-cli --help`, the README and the 
 window: the group **Where it will be shown** with **Computer** and **Screen size (pixels)**; the crop slider reads
 **Bands** / **Crop** with the readout *Crop only*, *Bands only* or *60% crop, 40% bands*; the save options are
 **Save at full resolution** and **Save at the screen's size (384 × 240)**.
+
+Version 0.3.1 (2026-12-16): the **Computer** presets set the screen size (C64 NTSC 384 × 240, C64 PAL 384 × 272, also
+in `crtfix-cli`); **Picture position** sliders (Left … Right, Top … Bottom) lined up with the Bands / Crop slider,
+whose readout is centered under it; **Save at full resolution** shows the size it will write.
