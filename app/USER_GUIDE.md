@@ -18,7 +18,7 @@ Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). 
 2. Under **Where it will be shown**, choose the **Computer** the picture will be displayed on and its screen size. The default is the C64 Ultimate's full screen in fpic
    and Mosaicus: **Commodore 64, NTSC**, **384 × 240**.
 3. Choose how to reach the screen's shape (below), and look at the three previews.
-4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the Studio as usual.
+4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the fpic Palette Studio as usual.
 
 **Reset options** puts every setting back the way it was when the window opened (C64 NTSC, 384 × 240, crop
 only, centered, bands in the edge's color, saved at full resolution). The open picture stays.

@@ -114,7 +114,7 @@ class Window(QMainWindow):
         self.exact = QRadioButton()
         self.exact.setToolTip("Exactly the screen's size, for converters that need it")
         self.full = QRadioButton("Save at full resolution")
-        self.full.setToolTip("The picture's own resolution, so Mosaicus or the Palette Studio get all the detail "
+        self.full.setToolTip("The picture's own resolution, so Mosaicus or the fpic Palette Studio get all the detail "
                              "(they scale it down themselves)")
         self.full.setChecked(True)
         side.addWidget(self.full)
