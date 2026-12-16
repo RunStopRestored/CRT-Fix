@@ -21,7 +21,7 @@ pictures through Mosaicus and the fpic Palette Studio).
    trees came out round.
 4. **Its own project** (same day). The owner wanted it for other projects too: renamed **CRTFix**, moved here,
    with a window (PySide6) and the command line, and Windows / macOS / Linux packages built on GitHub the way
-   the fpic Palette Studio's are (`BUILDING.md`). Repository: `RunStopRestored/CRT-Fix` (private).
+   the fpic Palette Studio's are (`BUILDING.md`). Repository: `RunStopRestored/CRT-Fix` (private at first, public from 2026-12-16).
 
 Version 0.1.0: the engine as in the Christmas project, the presets C64 NTSC / PAL / square, the window, the
 command line, the build.

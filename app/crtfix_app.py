@@ -22,6 +22,7 @@ import crtfix_core as core
 from crtfix_version import VERSION
 
 APP_NAME = "CRTFix"
+TIP_URL = "https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN"
 WORK_MAX = 1400            # the preview works on a copy this big at most (the save uses the full picture)
 PANEL_H = 300
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff);;All files (*)"
@@ -124,6 +125,11 @@ class Window(QMainWindow):
         b.clicked.connect(self.reset)
         side.addWidget(b)
         side.addStretch(1)
+        tip = QLabel(f'\u2764\ufe0f <a href="{TIP_URL}">Support updates &amp; future projects</a>')
+        tip.setOpenExternalLinks(True)
+        tip.setTextFormat(Qt.RichText)
+        tip.setToolTip("Opens PayPal in your browser")
+        side.addWidget(tip)
 
         self.views = []
         panels = QVBoxLayout()

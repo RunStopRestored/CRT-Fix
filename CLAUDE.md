@@ -18,7 +18,7 @@ Start with `README.md`; history in `docs/HISTORY.md`, next steps in `docs/PLAN.m
 - Output: the target's shape (1.6:1 for 384 × 240) at the **source's resolution** by default, so the converters
   get full detail; `--exact` / "Save at the screen's size" for exactly 384 × 240.
 - Default: C64 NTSC (0.75), 384 × 240 (the C64 Ultimate's fpic / Mosaicus full screen), crop 1 (sides cropped).
-- Repository `https://github.com/RunStopRestored/CRT-Fix`, **private**; commit on `main`, no side branches.
+- Repository `https://github.com/RunStopRestored/CRT-Fix`, **public** (since 2026-12-16; donationware, the tip link as in VidSCII); commit on `main`, no side branches.
 
 ## Layout
 

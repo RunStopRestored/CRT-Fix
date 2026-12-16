@@ -1,7 +1,7 @@
 # Building CRTFix
 
 GitHub builds the Windows, macOS (Apple Silicon) and Linux packages in the CRT-Fix repository
-(`RunStopRestored/CRT-Fix`, private), the same way as fpic Palette Studio's and VidSCII's packages.
+(`RunStopRestored/CRT-Fix`, public), the same way as fpic Palette Studio's and VidSCII's packages.
 
 ## On GitHub
 
@@ -22,8 +22,8 @@ If a build fails (a red cross), click it to see the messages (or `gh run view --
 version again replaces that release's files. Untick **Publish the packages as a release** to only keep them
 for a day under the run (a test build).
 
-**Costs:** none on a free account (2,000 build minutes a month for private repositories; Windows minutes count
-double and macOS minutes ten times; one build of all three takes roughly 60-90 of them).
+**Costs:** none on a free account (a public repository's build minutes are free and unlimited; a private one gets 2,000 a month,
+where Windows minutes count double and macOS minutes ten times, and one build of all three takes roughly 60-90 of them).
 
 **macOS:** the app isn't signed by Apple, so the first start needs right-click > **Open** (or System Settings >
 Privacy & Security > Open Anyway).

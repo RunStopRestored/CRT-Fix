@@ -24,3 +24,6 @@ From source: `python app/crtfix_app.py` (the window: PySide6, Pillow) or `python
 (Pillow only).
 
 A Run Stop Restored project.
+
+**CRTFix is 100% free.** If you found it useful or would like to see updates or more retrocomputing projects,
+consider leaving a tip to support future development: [Support updates & future projects](https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN).

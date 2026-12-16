@@ -18,8 +18,13 @@ import crtfix_core as core
 from crtfix_version import VERSION
 
 
+TIP_LINE = ("CRTFix is 100% free. If you found it useful or would like to see updates or more retrocomputing "
+            "projects, consider leaving a tip to support future development at\n"
+            "https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="crtfix-cli", description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(prog="crtfix-cli", description=__doc__.split("\n\n")[0], epilog=TIP_LINE)
     ap.add_argument("src", nargs="?", help="the picture (any format Pillow reads)")
     ap.add_argument("-o", "--out", help='output PNG (default: "<picture> (CRTFix).png" next to it)')
     ap.add_argument("--preset", default=core.DEFAULT_PRESET, choices=sorted(core.PRESETS),

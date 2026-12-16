@@ -29,4 +29,4 @@
   doubled), for art drawn on square pixels.
 - **Content-aware bands:** extend a sky or floor instead of a flat band (the edge's colour works for night skies;
   textured edges show the band).
-- A licence for the repository (the owner's choice).
+- A licence for the repository (the owner's choice; it is donationware, free to use, but no licence file yet).

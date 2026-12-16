@@ -75,3 +75,8 @@ ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% to
 
 CRTFix isn't signed by Apple, so the first start needs right-click > **Open** (or System Settings > Privacy &
 Security > Open Anyway).
+
+## Support
+
+CRTFix is 100% free. If you found it useful or would like to see updates or more retrocomputing projects,
+consider leaving a tip to support future development: https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN
