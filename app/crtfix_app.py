@@ -94,9 +94,9 @@ class Window(QMainWindow):
         self.crop = slider(0, 100, 100)
         self.crop_l = QLabel()
         row = QHBoxLayout()
-        row.addWidget(QLabel("bands"))
+        row.addWidget(QLabel("Bands"))
         row.addWidget(self.crop)
-        row.addWidget(QLabel("crop"))
+        row.addWidget(QLabel("Crop"))
         f.addRow(row)
         f.addRow(self.crop_l)
         self.x = slider(0, 100, 50)
@@ -121,7 +121,7 @@ class Window(QMainWindow):
         self.save_b.setEnabled(False)
         side.addWidget(self.save_b)
         b = QPushButton("Reset options")
-        b.setToolTip("Back to the startup settings: C64 NTSC, 384 × 240, all by cropping, centered")
+        b.setToolTip("Back to the startup settings: C64 NTSC, 384 × 240, crop only, centered")
         b.clicked.connect(self.reset)
         side.addWidget(b)
         side.addStretch(1)
@@ -209,8 +209,8 @@ class Window(QMainWindow):
 
     def changed(self):
         c = self.crop.value()
-        self.crop_l.setText("all by cropping" if c == 100 else "all by bands" if c == 0
-                            else f"{c}% cropping, {100 - c}% bands")
+        self.crop_l.setText("Crop only" if c == 100 else "Bands only" if c == 0
+                            else f"{c}% crop, {100 - c}% bands")
         self.timer.start()
 
     # pictures -------------------------------------------------------------------------------------------
