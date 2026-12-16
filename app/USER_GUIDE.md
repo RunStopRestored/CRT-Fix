@@ -37,10 +37,10 @@ above and below (taller picture, same width):
 
 | Setting | What it does |
 | --- | --- |
-| **bands … crop** | All the way right: crop the sides (you lose some of the picture's width). All the way left: keep the whole width and add bands (the picture gets smaller on the screen). In between: some of each |
-| **Across** | Where the picture sits across: when cropping, which part of the width you keep |
-| **Down** | Where the picture sits down: all the way down puts all of the band *above* the picture (good for a night sky), all the way up puts it below |
-| **Bands** | The edge's color (blends the band into a sky or a floor), black, or a color you pick |
+| **Bands … Crop** | All the way right: crop the sides (you lose some of the picture's width). All the way left: keep the whole width and add bands (the picture gets smaller on the screen). In between: some of each |
+| **Picture position: Left … Right** | Where the picture sits sideways: when cropping, which part of the width you keep |
+| **Picture position: Top … Bottom** | Where the picture sits up and down: all the way to Bottom puts all of the band *above* the picture (good for a night sky), all the way to Top puts it below |
+| **Bands: …** | The edge's color (blends the band into a sky or a floor), black, or a color you pick |
 
 A picture with an empty sky is easy: bands, all of them above, in the edge's color, and the sky simply gets
 taller. A picture whose sides don't matter: crop.

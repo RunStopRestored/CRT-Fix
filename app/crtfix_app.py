@@ -93,16 +93,32 @@ class Window(QMainWindow):
         f.setRowWrapPolicy(QFormLayout.WrapAllRows)
         self.crop = slider(0, 100, 100)
         self.crop_l = QLabel()
-        row = QHBoxLayout()
-        row.addWidget(QLabel("Bands"))
-        row.addWidget(self.crop)
-        row.addWidget(QLabel("Crop"))
-        f.addRow(row)
-        f.addRow(self.crop_l)
+        self.crop_l.setAlignment(Qt.AlignHCenter)
         self.x = slider(0, 100, 50)
         self.y = slider(0, 100, 50)
-        f.addRow("Across (left … right)", self.x)
-        f.addRow("Down (top … bottom)", self.y)
+        # three slider rows with end labels; the labels share a width so the sliders line up
+        ends = [("Bands", self.crop, "Crop"), ("Left", self.x, "Right"), ("Top", self.y, "Bottom")]
+        fm = self.fontMetrics()
+        lw = max(fm.horizontalAdvance(t) for t, _, _ in ends) + 4
+        rw = max(fm.horizontalAdvance(t) for _, _, t in ends) + 4
+
+        def slider_row(lo, s, hi):
+            left, right = QLabel(lo), QLabel(hi)
+            left.setFixedWidth(lw)
+            right.setFixedWidth(rw)
+            right.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            row = QHBoxLayout()
+            row.addWidget(left)
+            row.addWidget(s)
+            row.addWidget(right)
+            return row
+        f.addRow(slider_row(*ends[0]))
+        gap = QHBoxLayout().spacing()
+        self.crop_l.setContentsMargins(lw + gap, 0, rw + gap, 0)   # centered under the slider itself
+        f.addRow(self.crop_l)
+        f.addRow(QLabel("Picture position"))
+        f.addRow(slider_row(*ends[1]))
+        f.addRow(slider_row(*ends[2]))
         self.pad_auto = QRadioButton("Bands: the edge's color")
         self.pad_black = QRadioButton("Bands: black")
         self.pad_pick = QRadioButton("Bands: a color…")
