@@ -21,7 +21,7 @@ Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). 
 4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the Studio as usual.
 
 **Reset options** puts every setting back the way it was when the window opened (C64 NTSC, 384 × 240, crop
-only, centered, bands in the edge's color, saved at the picture's resolution). The open picture stays.
+only, centered, bands in the edge's color, saved at full resolution). The open picture stays.
 
 ## The three previews
 
@@ -45,8 +45,8 @@ above and below (taller picture, same width):
 A picture with an empty sky is easy: bands, all of them above, in the edge's color, and the sky simply gets
 taller. A picture whose sides don't matter: crop.
 
-**Save at the picture's resolution** (the default) keeps your picture's detail; the converter scales it down
-to 384 × 240 itself. **Save at the screen's size** writes exactly 384 × 240 (for converters that need it).
+**Save at full resolution** (the picture's own resolution; the default) keeps your picture's detail; the converter scales it down
+to 384 × 240 itself. **Save at the screen's size** writes exactly the screen's size (384 × 240 by default) (for converters that need it).
 
 ## Other computers
 

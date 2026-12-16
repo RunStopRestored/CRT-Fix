@@ -111,8 +111,11 @@ class Window(QMainWindow):
             f.addRow(r)
         side.addWidget(g)
 
-        self.exact = QRadioButton("Save at the screen's size (e.g. 384 × 240)")
-        self.full = QRadioButton("Save at the picture's resolution (for Mosaicus, the Studio)")
+        self.exact = QRadioButton()
+        self.exact.setToolTip("Exactly the screen's size, for converters that need it")
+        self.full = QRadioButton("Save at full resolution")
+        self.full.setToolTip("The picture's own resolution, so Mosaicus or the Palette Studio get all the detail "
+                             "(they scale it down themselves)")
         self.full.setChecked(True)
         side.addWidget(self.full)
         side.addWidget(self.exact)
@@ -208,6 +211,7 @@ class Window(QMainWindow):
         return size, par, crop, x, y, pad
 
     def changed(self):
+        self.exact.setText(f"Save at the screen's size ({self.w.value()} × {self.h.value()})")
         c = self.crop.value()
         self.crop_l.setText("Crop only" if c == 100 else "Bands only" if c == 0
                             else f"{c}% crop, {100 - c}% bands")
