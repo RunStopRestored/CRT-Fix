@@ -46,3 +46,7 @@ starts mid-gray (starting at black left its brightness bar at 0, so the color fi
 Version 0.4.0 (2026-12-16): every package includes plain text copies of the guide and notices (`USER_GUIDE.txt`,
 `THIRD-PARTY.txt`, made by `app/md2txt.py` at build time) and `LICENSE.txt`; the two save options are one choice
 (they could both be switched on), **Save at the CRT screen's size**; a gap between the Before and After previews.
+
+Version 0.4.1 (2026-12-16): the final release before the repository went public (the older releases were removed).
+Only wording: the command-line help says "the picture's position" and "before | after", the guide explains how to set
+up a PAL C64, `docs/PLAN.md` brought up to date.
