@@ -15,7 +15,7 @@ Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). 
 
 1. **Open picture…** (or drop a picture on the window): your source picture, at full size, as it came from
    the PC, Midjourney, Gemini, a camera, …
-2. Choose the computer (**Pixels**) and its screen size. The default is the C64 Ultimate's full screen in fpic
+2. Under **Where it will be shown**, choose the **Computer** the picture will be displayed on and its screen size. The default is the C64 Ultimate's full screen in fpic
    and Mosaicus: **Commodore 64, NTSC**, **384 × 240**.
 3. Choose how to reach the screen's shape (below), and look at the three previews.
 4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the Studio as usual.

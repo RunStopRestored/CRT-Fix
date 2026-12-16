@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CRTFix: the window. Open a picture, choose the computer and how to reach the screen's shape (crop, bands,
+"""CRTFix: the window. Open a picture, choose the computer it will be shown on and how to reach the screen's shape (crop, bands,
 or some of each), see today's picture and the fixed one as the screen will show them, save.
 
     python app/crtfix_app.py [picture]
@@ -70,12 +70,12 @@ class Window(QMainWindow):
         self.info.setWordWrap(True)
         side.addWidget(self.info)
 
-        g = QGroupBox("The computer")
+        g = QGroupBox("Where it will be shown")
         f = QFormLayout(g)
         self.preset = QComboBox()
         for k, (par, label, _) in core.PRESETS.items():
             self.preset.addItem(f"{label} ({par})", k)
-        self.preset.addItem("Other pixel shape", "custom")
+        self.preset.addItem("Other computer (set the pixel shape)", "custom")
         self.par = QDoubleSpinBox(decimals=3, minimum=0.25, maximum=4.0, singleStep=0.01, value=0.75)
         self.w = QSpinBox(minimum=8, maximum=4096, value=core.DEFAULT_SIZE[0])
         self.h = QSpinBox(minimum=8, maximum=4096, value=core.DEFAULT_SIZE[1])
@@ -83,9 +83,9 @@ class Window(QMainWindow):
         size.addWidget(self.w)
         size.addWidget(QLabel("×"))
         size.addWidget(self.h)
-        f.addRow("Pixels", self.preset)
+        f.addRow("Computer", self.preset)
         f.addRow("Pixel shape (w / h)", self.par)
-        f.addRow("Screen size", size)
+        f.addRow("Screen size (pixels)", size)
         side.addWidget(g)
 
         g = QGroupBox("Reaching the screen's shape")
