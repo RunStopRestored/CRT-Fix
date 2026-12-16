@@ -24,7 +24,7 @@ from crtfix_version import VERSION
 APP_NAME = "CRTFix"
 TIP_URL = "https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN"
 WORK_MAX = 1400            # the preview works on a copy this big at most (the save uses the full picture)
-PANEL_H = 300
+PANEL_H = 360
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tif *.tiff);;All files (*)"
 
 
@@ -153,9 +153,8 @@ class Window(QMainWindow):
 
         self.views = []
         panels = QVBoxLayout()
-        for title in ("Today: the picture fitted the usual way, as the screen shows it",
-                      "CRTFix: the fixed picture, as the screen shows it",
-                      "The part of the picture used, in its true shape (the line above should match it)"):
+        for title in ("Before: squeezed on a CRT",
+                      "After: correct on a CRT"):
             t = QLabel(title)
             t.setStyleSheet("font-weight: bold")
             v = QLabel()
@@ -213,7 +212,9 @@ class Window(QMainWindow):
         self.changed()
 
     def pick_colour(self):
-        c = QColorDialog.getColor(QColor(*self.pad_custom), self, "Band color")
+        # a black start would leave the dialog's brightness bar at 0, so clicking in the color field gives black again
+        start = QColor(*self.pad_custom) if self.pad_custom != (0, 0, 0) else QColor(128, 128, 128)
+        c = QColorDialog.getColor(start, self, "Band color")
         if c.isValid():
             self.pad_custom = (c.red(), c.green(), c.blue())
         self.changed()
@@ -285,7 +286,7 @@ class Window(QMainWindow):
         size, par, crop, x, y, pad = self.params(self.work)
         out, area = core.fix(self.work, size, par, crop, x, y, pad)
         _, panels = core.comparison(self.work, out, area, size, par, height=PANEL_H)
-        for v, p in zip(self.views, panels):
+        for v, p in zip(self.views, panels):          # (the window shows the first two of the three panels)
             v.setPixmap(to_pixmap(p))
         self.statusBar().showMessage(
             f"The screen shows {size[0]} × {size[1]} as {core.area_shape(size, par):.3f}:1; "

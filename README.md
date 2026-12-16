@@ -7,7 +7,7 @@ Gemini, a camera, a paint program) and scaled straight to the C64's screen looks
 stretches the source picture sideways by just that much *before* it is converted (Mosaicus, the fpic Palette
 Studio, …), so on the screen it has its true shape.
 
-- A window (`CRTFix`) with live previews: today's picture and the fixed one as the screen shows them.
+- A window (`CRTFix`) with live previews: the picture before and after the fix, as a CRT shows them.
 - A command line (`crtfix-cli`) for scripts and builds.
 - Presets: Commodore 64 NTSC (0.75) and PAL (0.936); any other pixel shape by number.
 - Windows, macOS (Apple Silicon) and Linux packages, built by GitHub Actions.

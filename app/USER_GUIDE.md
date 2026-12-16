@@ -18,17 +18,19 @@ Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). 
 2. Under **Where it will be shown**, choose the **Computer** the picture will be displayed on. The screen size
    follows it (you can still change it): **Commodore 64, NTSC** is 384 × 240 and **Commodore 64, PAL** is
    384 × 272, the full screens in fpic and Mosaicus. NTSC is the default.
-3. Choose how to reach the screen's shape (below), and look at the three previews.
+3. Choose how to reach the screen's shape (below), and look at the two previews.
 4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the fpic Palette Studio as usual.
 
 **Reset options** puts every setting back the way it was when the window opened (C64 NTSC, 384 × 240, crop
 only, centered, bands in the edge's color, saved at full resolution). The open picture stays.
 
-## The three previews
+## The two previews
 
-- **Today:** the picture fitted to the screen the usual way, as the screen will show it (too narrow).
-- **CRTFix:** the fixed picture, as the screen will show it.
-- **The part of the picture used**, in its true shape. The CRTFix line should look just like it.
+- **Before: squeezed on a CRT:** the picture fitted to the screen the usual way, as the CRT will show it (too narrow).
+- **After: correct on a CRT:** the fixed picture, as the CRT will show it, in its true shape.
+
+(`crtfix-cli --preview` writes a third panel as well: the part of the picture used, in its true shape. The
+"After" panel should look just like it.)
 
 ## Reaching the screen's shape
 
