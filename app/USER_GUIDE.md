@@ -47,7 +47,8 @@ A picture with an empty sky is easy: bands, all of them above, in the edge's col
 taller. A picture whose sides don't matter: crop.
 
 **Save at full resolution** (the picture's own resolution; the default) keeps your picture's detail; the converter scales it down
-to 384 × 240 itself. **Save at the screen's size** writes exactly the screen's size (384 × 240 by default) (for converters that need it).
+to 384 × 240 itself. **Save at the screen's size** writes exactly the screen's size (384 × 240 by default) (for converters that need it). Once a picture is open, **Save at full resolution** shows the size
+it will write, for example (1440 × 900), and it changes as you move the sliders.
 
 ## Other computers
 

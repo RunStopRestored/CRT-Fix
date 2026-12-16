@@ -49,16 +49,30 @@ def edge_colour(src, crop, x, y, size=DEFAULT_SIZE, par=0.75):
     return rgb.crop(box).resize((1, 1), Image.BOX).getpixel((0, 0))
 
 
-def area(src, size=DEFAULT_SIZE, par=0.75, crop=1.0, x=0.5, y=0.5, pad=(0, 0, 0)):
-    """the area of the source (square pixels) with the shape the screen shows: cropped and / or padded"""
-    w, h = src.size
+def area_size(src_size, size=DEFAULT_SIZE, par=0.75, crop=1.0):
+    """the size of the area of a source of src_size (see area())"""
+    w, h = src_size
     r = area_shape(size, par) / (w / h)             # < 1: the source is too wide for it
     crop = min(1.0, max(0.0, crop))
     if r < 1:
         aw, ah = w * r ** crop, h / r ** (1 - crop)
     else:
         aw, ah = w * r ** (1 - crop), h / r ** crop
-    aw, ah = max(1, round(aw)), max(1, round(ah))
+    return max(1, round(aw)), max(1, round(ah))
+
+
+def output_size(src_size, size=DEFAULT_SIZE, par=0.75, crop=1.0, exact=False):
+    """the size of the picture fix() makes"""
+    if exact:
+        return tuple(size)
+    ah = area_size(src_size, size, par, crop)[1]
+    return max(1, round(ah * size[0] / size[1])), ah
+
+
+def area(src, size=DEFAULT_SIZE, par=0.75, crop=1.0, x=0.5, y=0.5, pad=(0, 0, 0)):
+    """the area of the source (square pixels) with the shape the screen shows: cropped and / or padded"""
+    w, h = src.size
+    aw, ah = area_size(src.size, size, par, crop)
     canvas = Image.new("RGB", (aw, ah), tuple(pad))
     canvas.paste(src.convert("RGB"), (round((aw - w) * x), round((ah - h) * y)))
     return canvas

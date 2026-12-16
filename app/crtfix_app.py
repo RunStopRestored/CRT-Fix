@@ -230,7 +230,13 @@ class Window(QMainWindow):
         return size, par, crop, x, y, pad
 
     def changed(self):
-        self.exact.setText(f"Save at the screen's size ({self.w.value()} × {self.h.value()})")
+        size = (self.w.value(), self.h.value())
+        self.exact.setText(f"Save at the screen's size ({size[0]} × {size[1]})")
+        if self.src is None:
+            self.full.setText("Save at full resolution")
+        else:
+            ow, oh = core.output_size(self.src.size, size, self.par.value(), self.crop.value() / 100)
+            self.full.setText(f"Save at full resolution ({ow} × {oh})")
         c = self.crop.value()
         self.crop_l.setText("Crop only" if c == 100 else "Bands only" if c == 0
                             else f"{c}% crop, {100 - c}% bands")
@@ -260,6 +266,7 @@ class Window(QMainWindow):
         self.info.setText(f"{os.path.basename(path)}\n{src.size[0]} × {src.size[1]} "
                           f"({src.size[0] / src.size[1]:.3f}:1)")
         self.save_b.setEnabled(True)
+        self.changed()                              # (the save option shows the size it will write)
         self.update_preview()
 
     def dragEnterEvent(self, e):                    # noqa: N802 (Qt's name)
