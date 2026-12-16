@@ -28,3 +28,9 @@ command line, the build.
 
 Version 0.2.0 (2026-11-21): a **Reset options** button in the window puts every setting back to its startup value
 (C64 NTSC, 384 × 240, all by cropping, centered, edge-color bands, saved at the picture's resolution).
+
+Version 0.3.0 (2026-12-16): the repository is public, MIT licence (`LICENSE`, `THIRD-PARTY.md` in every package),
+donationware (a tip link in the window, `crtfix-cli --help`, the README and the guide, as in VidSCII). Clearer
+window: the group **Where it will be shown** with **Computer** and **Screen size (pixels)**; the crop slider reads
+**Bands** / **Crop** with the readout *Crop only*, *Bands only* or *60% crop, 40% bands*; the save options are
+**Save at full resolution** and **Save at the screen's size (384 × 240)**.
