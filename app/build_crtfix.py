@@ -61,6 +61,8 @@ def assemble(name):
             else:
                 shutil.copy2(s, stage)
     shutil.copy2(os.path.join(HERE, "USER_GUIDE.md"), stage)
+    for notice in ("LICENSE", "THIRD-PARTY.md"):
+        shutil.copy2(os.path.join(os.path.dirname(HERE), notice), stage)
     if not WIN and not MAC:
         shutil.copy2(os.path.join(HERE, "crtfix.png"), stage)
     return stage

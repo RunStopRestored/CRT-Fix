@@ -23,7 +23,7 @@ Studio, …), so on the screen it has its true shape.
 From source: `python app/crtfix_app.py` (the window: PySide6, Pillow) or `python app/crtfix_cli.py picture.jpg`
 (Pillow only).
 
-A Run Stop Restored project.
+A Run Stop Restored project. MIT licence (`LICENSE`); third-party components in `THIRD-PARTY.md`.
 
 **CRTFix is 100% free.** If you found it useful or would like to see updates or more retrocomputing projects,
 consider leaving a tip to support future development: [Support updates & future projects](https://www.paypal.com/ncp/payment/E8DSEPRSBSFHN).

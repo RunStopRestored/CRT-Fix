@@ -19,6 +19,7 @@ Start with `README.md`; history in `docs/HISTORY.md`, next steps in `docs/PLAN.m
   get full detail; `--exact` / "Save at the screen's size" for exactly 384 × 240.
 - Default: C64 NTSC (0.75), 384 × 240 (the C64 Ultimate's fpic / Mosaicus full screen), crop 1 (sides cropped).
 - Repository `https://github.com/RunStopRestored/CRT-Fix`, **public** (since 2026-12-16; donationware, the tip link as in VidSCII); commit on `main`, no side branches.
+- Licence **MIT** (`LICENSE`, 2026-12-16) with `THIRD-PARTY.md` (Qt LGPL, Pillow HPND, PyInstaller); both are copied into every package by `build_crtfix.py`. Bump the versions in `THIRD-PARTY.md` when `requirements-build.txt` changes.
 
 ## Layout
 
