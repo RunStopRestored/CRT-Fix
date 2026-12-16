@@ -14,7 +14,7 @@ import tempfile
 from PIL import Image
 from PySide6.QtCore import QSettings, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QImage, QPixmap
-from PySide6.QtWidgets import (QApplication, QColorDialog, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QColorDialog, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
                                QGroupBox, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton,
                                QRadioButton, QSlider, QSpinBox, QVBoxLayout, QWidget)
 
@@ -134,11 +134,14 @@ class Window(QMainWindow):
         side.addWidget(g)
 
         self.exact = QRadioButton()
-        self.exact.setToolTip("Exactly the screen's size, for converters that need it")
+        self.exact.setToolTip("Exactly the CRT screen's size, for converters that need it")
         self.full = QRadioButton("Save at full resolution")
         self.full.setToolTip("The picture's own resolution, so Mosaicus or the fpic Palette Studio get all the detail "
                              "(they scale it down themselves)")
         self.full.setChecked(True)
+        self.save_mode = QButtonGroup(self)             # (an explicit group: the two are one choice)
+        self.save_mode.addButton(self.full)
+        self.save_mode.addButton(self.exact)
         side.addWidget(self.full)
         side.addWidget(self.exact)
         self.save_b = QPushButton("Save…")
@@ -160,6 +163,8 @@ class Window(QMainWindow):
             v = QLabel()
             v.setMinimumHeight(PANEL_H)
             v.setAlignment(Qt.AlignLeft | Qt.AlignTop)
+            if self.views:
+                panels.addSpacing(20)                   # a gap between the previews
             panels.addWidget(t)
             panels.addWidget(v)
             self.views.append(v)
@@ -233,7 +238,7 @@ class Window(QMainWindow):
 
     def changed(self):
         size = (self.w.value(), self.h.value())
-        self.exact.setText(f"Save at the screen's size ({size[0]} × {size[1]})")
+        self.exact.setText(f"Save at the CRT screen's size ({size[0]} × {size[1]})")
         if self.src is None:
             self.full.setText("Save at full resolution")
         else:
