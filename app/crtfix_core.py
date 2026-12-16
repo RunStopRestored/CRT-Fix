@@ -25,6 +25,8 @@ PRESETS = {
     "square": (1.0, "Square pixels", "no change: for checking"),
 }
 DEFAULT_PRESET = "c64-ntsc"
+# the screen size a preset switches to (fpic / Mosaicus "Full screen" NTSC and PAL); presets not listed keep the size
+PRESET_SIZES = {"c64-ntsc": (384, 240), "c64-pal": (384, 272)}
 DEFAULT_SIZE = (384, 240)               # fpic / Mosaicus full screen on the C64 Ultimate (NTSC)
 
 

@@ -30,7 +30,7 @@ def main(argv=None):
     ap.add_argument("--preset", default=core.DEFAULT_PRESET, choices=sorted(core.PRESETS),
                     help="the computer's pixel shape (default %(default)s)")
     ap.add_argument("--par", type=float, help="pixel aspect ratio (width / height), instead of a preset")
-    ap.add_argument("--size", default="384x240", help="the target's size in pixels (default %(default)s)")
+    ap.add_argument("--size", help="the target's size in pixels (default: the preset's: 384x240 NTSC, 384x272 PAL)")
     ap.add_argument("--crop", type=float, default=1.0,
                     help="1 = crop the source to the screen's shape, 0 = add bands, between: some of each")
     ap.add_argument("--x", type=float, default=0.5, help="where the source sits across: 0 left .. 1 right (default centered)")
@@ -43,11 +43,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.list_presets:
         for k, (par, label, note) in core.PRESETS.items():
-            print(f"{k:10s} {par:<6} {label} ({note})")
+            size = core.PRESET_SIZES.get(k)
+            print(f"{k:10s} {par:<6} {label} ({note})" + (f", {size[0]}x{size[1]}" if size else ""))
         return 0
     if not a.src:
         ap.error("a picture is needed")
-    size = core.parse_size(a.size)
+    size = core.parse_size(a.size) if a.size else core.PRESET_SIZES.get(a.preset, core.DEFAULT_SIZE)
     par = a.par if a.par else core.PRESETS[a.preset][0]
     src = Image.open(a.src)
     if a.pad == "auto":

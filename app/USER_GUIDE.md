@@ -15,8 +15,9 @@ Start **CRTFix** (Windows: `CRTFix.exe`; macOS: `CRTFix.app`; Linux: `crtfix`). 
 
 1. **Open picture…** (or drop a picture on the window): your source picture, at full size, as it came from
    the PC, Midjourney, Gemini, a camera, …
-2. Under **Where it will be shown**, choose the **Computer** the picture will be displayed on and its screen size. The default is the C64 Ultimate's full screen in fpic
-   and Mosaicus: **Commodore 64, NTSC**, **384 × 240**.
+2. Under **Where it will be shown**, choose the **Computer** the picture will be displayed on. The screen size
+   follows it (you can still change it): **Commodore 64, NTSC** is 384 × 240 and **Commodore 64, PAL** is
+   384 × 272, the full screens in fpic and Mosaicus. NTSC is the default.
 3. Choose how to reach the screen's shape (below), and look at the three previews.
 4. **Save…**: `<picture> (CRTFix).png`. Convert *that* file in Mosaicus / the fpic Palette Studio as usual.
 
@@ -50,8 +51,9 @@ to 384 × 240 itself. **Save at the screen's size** writes exactly the screen's 
 
 ## Other computers
 
-**Pixels** has presets (Commodore 64 NTSC 0.75, PAL 0.936); **Other pixel shape** takes any pixel aspect
-ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64.
+**Computer** has presets (Commodore 64 NTSC 0.75, PAL 0.936); **Other computer** takes any pixel aspect
+ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64. **Other computer** and **Square pixels** keep
+the screen size you have set.
 
 ## The command line
 
@@ -64,7 +66,7 @@ ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% to
 | --- | --- |
 | `-o FILE` | output PNG (default `<picture> (CRTFix).png` next to it) |
 | `--preset NAME` / `--par N` | the pixel shape (`c64-ntsc`, `c64-pal`, `square`), or a number |
-| `--size WxH` | the screen's size (default `384x240`) |
+| `--size WxH` | the screen's size (default: the preset's, `384x240` NTSC, `384x272` PAL) |
 | `--crop N` | 1 crop … 0 bands |
 | `--x N`, `--y N` | where the picture sits: 0 left / top … 1 right / bottom |
 | `--pad RRGGBB` / `--pad auto` | band color |

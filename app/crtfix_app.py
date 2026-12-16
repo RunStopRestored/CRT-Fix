@@ -205,6 +205,9 @@ class Window(QMainWindow):
         k = self.preset.currentData()
         if k in core.PRESETS:
             self.par.setValue(core.PRESETS[k][0])
+        if k in core.PRESET_SIZES:
+            self.w.setValue(core.PRESET_SIZES[k][0])
+            self.h.setValue(core.PRESET_SIZES[k][1])
         self.par.setEnabled(k == "custom")
         self.changed()
 
