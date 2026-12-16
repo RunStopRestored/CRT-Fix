@@ -38,3 +38,7 @@ window: the group **Where it will be shown** with **Computer** and **Screen size
 Version 0.3.1 (2026-12-16): the **Computer** presets set the screen size (C64 NTSC 384 × 240, C64 PAL 384 × 272, also
 in `crtfix-cli`); **Picture position** sliders (Left … Right, Top … Bottom) lined up with the Bands / Crop slider,
 whose readout is centered under it; **Save at full resolution** shows the size it will write.
+
+Version 0.3.2 (2026-12-16): the tip link is at the top of the window; two previews, **Before: squeezed on a CRT** and
+**After: correct on a CRT** (the third, true-shape panel is only in `crtfix-cli --preview`); the band color dialog
+starts mid-gray (starting at black left its brightness bar at 0, so the color field could only pick black).
