@@ -21,6 +21,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import md2txt  # noqa: E402
 from crtfix_version import VERSION  # noqa: E402
 
 WIN = sys.platform == "win32"
@@ -61,8 +62,12 @@ def assemble(name):
             else:
                 shutil.copy2(s, stage)
     shutil.copy2(os.path.join(HERE, "USER_GUIDE.md"), stage)
-    for notice in ("LICENSE", "THIRD-PARTY.md"):
-        shutil.copy2(os.path.join(os.path.dirname(HERE), notice), stage)
+    root = os.path.dirname(HERE)
+    shutil.copy2(os.path.join(root, "THIRD-PARTY.md"), stage)
+    shutil.copy2(os.path.join(root, "LICENSE"), os.path.join(stage, "LICENSE.txt"))
+    # plain text copies of the Markdown files, for people without a Markdown viewer
+    for md in (os.path.join(HERE, "USER_GUIDE.md"), os.path.join(root, "THIRD-PARTY.md")):
+        md2txt.convert_file(md, os.path.join(stage, os.path.splitext(os.path.basename(md))[0] + ".txt"), crlf=WIN)
     if not WIN and not MAC:
         shutil.copy2(os.path.join(HERE, "crtfix.png"), stage)
     return stage

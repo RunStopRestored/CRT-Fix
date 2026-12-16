@@ -48,15 +48,16 @@ above and below (taller picture, same width):
 A picture with an empty sky is easy: bands, all of them above, in the edge's color, and the sky simply gets
 taller. A picture whose sides don't matter: crop.
 
-**Save at full resolution** (the picture's own resolution; the default) keeps your picture's detail; the converter scales it down
-to 384 × 240 itself. **Save at the CRT screen's size** writes exactly the screen's size (384 × 240 by default) (for converters that need it). Once a picture is open, **Save at full resolution** shows the size
-it will write, for example (1440 × 900), and it changes as you move the sliders.
+**Save at full resolution** (the picture's own resolution; the default) keeps your picture's detail; the
+converter scales it down to 384 × 240 itself. **Save at the CRT screen's size** writes exactly the screen's
+size (384 × 240 by default), for converters that need it. Once a picture is open, **Save at full
+resolution** shows the size it will write, for example (1440 × 900), and it changes as you move the sliders.
 
 ## Other computers
 
 **Computer** has presets (Commodore 64 NTSC 0.75, PAL 0.936); **Other computer** takes any pixel aspect
-ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64. **Other computer** and **Square pixels** keep
-the screen size you have set.
+ratio (pixel width ÷ pixel height). A picture fixed for NTSC looks about 25% too wide on a PAL C64.
+**Other computer** and **Square pixels** keep the screen size you have set.
 
 ## The command line
 

@@ -1,6 +1,6 @@
 # Third-party software
 
-CRTFix's own code is under the MIT licence (`LICENSE`). The packages (Windows, macOS, Linux) also contain these
+CRTFix's own code is under the MIT licence (`LICENSE` in the repository, `LICENSE.txt` in the packages). The packages (Windows, macOS, Linux) also contain these
 programs and libraries, each under its own licence.
 
 | Component | Version in the packages | Licence | Source |
