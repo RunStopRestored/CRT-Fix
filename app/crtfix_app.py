@@ -63,6 +63,12 @@ class Window(QMainWindow):
         self.timer = QTimer(self, singleShot=True, interval=60, timeout=self.update_preview)
 
         side = QVBoxLayout()
+        tip = QLabel(f'\u2764\ufe0f <a href="{TIP_URL}">Support updates &amp; future projects</a>')
+        tip.setOpenExternalLinks(True)
+        tip.setTextFormat(Qt.RichText)
+        tip.setToolTip("Opens PayPal in your browser")
+        side.addWidget(tip)
+        side.addSpacing(self.fontMetrics().height())          # a blank line
         b = QPushButton("Open picture…")
         b.clicked.connect(self.open_dialog)
         side.addWidget(b)
@@ -144,11 +150,6 @@ class Window(QMainWindow):
         b.clicked.connect(self.reset)
         side.addWidget(b)
         side.addStretch(1)
-        tip = QLabel(f'\u2764\ufe0f <a href="{TIP_URL}">Support updates &amp; future projects</a>')
-        tip.setOpenExternalLinks(True)
-        tip.setTextFormat(Qt.RichText)
-        tip.setToolTip("Opens PayPal in your browser")
-        side.addWidget(tip)
 
         self.views = []
         panels = QVBoxLayout()
