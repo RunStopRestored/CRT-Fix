@@ -42,3 +42,7 @@ whose readout is centered under it; **Save at full resolution** shows the size i
 Version 0.3.2 (2026-12-16): the tip link is at the top of the window; two previews, **Before: squeezed on a CRT** and
 **After: correct on a CRT** (the third, true-shape panel is only in `crtfix-cli --preview`); the band color dialog
 starts mid-gray (starting at black left its brightness bar at 0, so the color field could only pick black).
+
+Version 0.4.0 (2026-12-16): every package includes plain text copies of the guide and notices (`USER_GUIDE.txt`,
+`THIRD-PARTY.txt`, made by `app/md2txt.py` at build time) and `LICENSE.txt`; the two save options are one choice
+(they could both be switched on), **Save at the CRT screen's size**; a gap between the Before and After previews.
